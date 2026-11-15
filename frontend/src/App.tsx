@@ -10,82 +10,122 @@ import {
 
 const capabilities = [
   {
-    title: 'Logic Design',
-    description: 'We architect and implement high-performance, synthesis-ready RTL engineered for demanding PPA targets. Our design approach combines clean microarchitecture, reusable design practices, and implementation awareness to deliver robust, scalable, silicon-ready logic.',
+    title: 'Semiconductor IP Design',
+    description: 'Silnext Design offers semiconductor intellectual property (IP) design and development services tailored to modern ASIC and SoC requirements. Our solutions focus on creating modular, scalable, and reusable IP architectures that support seamless integration into complex semiconductor systems. Our engineering approach addresses functionality, performance, power efficiency, and verification requirements throughout the IP development lifecycle.',
+  },
+  {
+    title: 'RTL Design',
+    description: 'Our RTL design services support the development of efficient and synthesizable digital hardware using Verilog, VHDL, and SystemVerilog. Silnext Design focuses on translating architectural specifications into robust RTL implementations while considering functionality, performance, power consumption, and silicon area. Our design methodology supports complex ASIC and SoC development environments.',
   },
   {
     title: 'Design Verification',
-    description: 'We drive verification with a verify-early, verify-completely mindset. Through advanced simulation, formal verification, assertions, and coverage-driven methodologies, we expose design risks early and build confidence in functionality and first-pass silicon success.',
+    description: 'Silnext Design provides comprehensive functional verification services to identify design issues early in the semiconductor development cycle. Using SystemVerilog, Universal Verification Methodology (UVM), assertions, and coverage-driven verification techniques, our approach focuses on improving verification completeness and reducing the risk of costly design revisions.',
   },
   {
-    title: 'Synthesis & Design Optimization',
-    description: 'We transform RTL into optimized gate-level implementations, balancing timing, power, and area across design constraints. Our methodology focuses on early PPA analysis, constraint quality, and systematic optimization.',
+    title: 'Logic Synthesis',
+    description: 'Our logic synthesis services focus on transforming RTL designs into technology-mapped gate-level netlists while meeting power, performance, and area objectives. Silnext Design supports synthesis constraint development, logic optimisation, and implementation readiness to establish a strong foundation for downstream physical design.',
+  },
+  {
+    title: 'LEC & Low Power Design',
+    description: 'Silnext Design supports Logical Equivalence Checking (LEC) and low-power design methodologies to ensure functional consistency across design transformations while improving energy efficiency. Our services address equivalence verification, power intent development, and low-power implementation techniques for modern power-sensitive semiconductor applications.',
+  },
+  {
+    title: 'Design for Testability (DFT)',
+    description: 'Silnext Design provides Design for Testability (DFT) engineering services focused on improving semiconductor test coverage, manufacturing test efficiency, and defect detection. Our DFT capabilities support the integration of structured test methodologies into ASIC and SoC designs, helping improve manufacturing readiness and test accessibility.',
   },
   {
     title: 'Physical Design',
-    description: 'We take designs from netlist to tape-out, covering floorplanning, power planning, placement, CTS, routing, optimization, and physical closure. Our implementation approach is driven by timing, congestion, power, signal integrity, and manufacturability.',
+    description: 'Our digital physical design services cover the complete RTL-to-GDSII implementation process, transforming synthesised netlists into optimised physical layouts. Silnext Design focuses on achieving power, performance, and area targets through efficient floorplanning, placement, clock tree synthesis, routing, and physical optimisation.',
   },
   {
-    title: 'Static Timing Analysis',
-    description: 'We deliver comprehensive timing analysis and closure across MCMM scenarios, including setup, hold, clock integrity, variation, and signal-interaction effects.',
+    title: 'Static Timing Analysis (STA)',
+    description: 'Silnext Design provides Static Timing Analysis services to verify design timing requirements across different process, voltage, and temperature conditions. Our STA methodology focuses on identifying critical timing paths, resolving setup and hold violations, and supporting timing closure for complex digital semiconductor designs.',
   },
   {
-    title: 'Low-Power Design',
-    description: 'We address power from architecture through implementation using power intent, clock and power gating, multi-voltage techniques, and leakage optimization.',
+    title: 'Timing ECO & Sign-off',
+    description: 'Silnext Design supports timing Engineering Change Orders (ECOs) and sign-off activities to address final-stage timing, power, and implementation challenges. Our engineering approach focuses on targeted design modifications that minimise disruption to existing implementations while maintaining design integrity and sign-off readiness.',
   },
   {
-    title: 'DFT & Test Engineering',
-    description: 'We integrate design-for-testability into the silicon flow, including scan, ATPG, test coverage, compression, and production-test optimization.',
+    title: 'Physical Verification',
+    description: 'Silnext Design provides physical verification services to assess semiconductor layouts against foundry design rules and intended circuit connectivity. Our verification capabilities support the identification and resolution of layout violations, contributing to physical correctness, manufacturing readiness, and successful tape-out.',
   },
   {
-    title: 'ECO & Design Closure',
-    description: 'We execute functional, timing, and physical ECOs with precision, minimizing disruption while driving designs toward final closure.',
+    title: 'Post-Silicon Validation',
+    description: 'Silnext Design supports post-silicon validation activities to evaluate fabricated semiconductor devices against functional, performance, and electrical specifications. Our validation approach focuses on identifying silicon-level issues, supporting hardware bring-up, and analysing device behaviour under actual operating conditions.',
   },
   {
-    title: 'Signoff & Physical Verification',
-    description: 'We support final readiness through DRC, LVS, antenna, ERC, extraction, IR/EM, reliability, and signoff analysis, enabling a clean transition to manufacturing.',
+    title: 'Analog Circuit Design',
+    description: 'Silnext Design provides analog circuit design services focused on developing robust, high-performance transistor-level circuits for semiconductor applications. Our design approach incorporates circuit simulation, noise analysis, device matching, and process variation considerations to achieve reliable electrical performance across operating conditions.',
   },
   {
-    title: 'Silicon Validation',
-    description: 'We support the transition from design to silicon through post-silicon validation, characterization, debug, and issue isolation, closing the loop between design intent and silicon behavior.',
+    title: 'Analog Layout Design',
+    description: 'Our analog layout design services focus on creating accurate, manufacturing-ready physical layouts for custom analog and mixed-signal circuits. Silnext Design emphasises device matching, parasitic awareness, signal integrity, and layout-dependent effects to preserve circuit performance during physical implementation.',
   },
   {
-    title: 'Semiconductor IP',
-    description: 'We develop and integrate reusable, scalable semiconductor IP engineered for portability, verification, PPA efficiency, and SoC integration.',
+    title: 'Analog & Mixed-Signal Design',
+    description: 'Silnext Design provides analog and mixed-signal engineering services supporting the integration of analog functionality with digital processing and control systems. Our approach addresses mixed-signal architecture, interface integration, simulation, and verification to support reliable operation across analog and digital domains.',
   },
   {
-    title: 'Design Automation',
-    description: 'We build Tcl, Python, and flow-automation solutions that reduce repetitive effort, improve methodology consistency, accelerate analysis, and scale engineering execution.',
+    title: 'Design Automation & EDA Solutions',
+    description: 'Silnext Design provides customised design automation and Electronic Design Automation (EDA) solutions to simplify semiconductor development processes and improve engineering efficiency. Through scripting, workflow integration, automated reporting, and design-flow optimisation, our solutions aim to reduce manual effort and enhance consistency across the semiconductor design lifecycle.',
   },
+];
+
+const solutionsServices = [
+  'Semiconductor IP Design',
+  'RTL Design',
+  'Design Verification',
+  'Logic Synthesis',
+  'LEC & Low Power Design',
+  'Design for Testability (DFT)',
+  'Physical Design',
+  'Static Timing Analysis (STA)',
+  'Timing ECO & Sign-off',
+  'Physical Verification',
+  'Post-Silicon Validation',
+  'Analog Circuit Design',
+  'Analog Layout Design',
+  'Analog & Mixed-Signal Design',
+  'Design Automation & EDA Solutions',
 ];
 
 const navMenus = {
   Solutions: {
-    featured: ['Solutions for what’s next', 'Semiconductor design services', 'Automotive', 'Industrial IoT'],
-    quick: ['Low-power systems', 'High-performance compute', 'Connectivity', 'Talk to our team'],
-    special: ['Start-ups', 'Enterprise', 'Product teams'],
+    featured: ['Solutions for what’s next', 'Semiconductor design services'],
+    quick: [],
   },
   'IP Design & Development': {
     featured: ['IP Design & Development', 'Architecture exploration', 'RTL development', 'IP integration'],
-    quick: ['Custom IP blocks', 'SoC-ready IP', 'Verification support', 'Talk to our team'],
-    special: ['Processor IP', 'Interfaces', 'Platform IP'],
+    quick: ['Custom IP blocks', 'SoC-ready IP', 'Verification support'],
   },
   Technology: {
     featured: ['Explore our technology', 'ASIC / SoC Design', 'Analog & Mixed Signal', 'Verification'],
     quick: ['Architecture', 'Physical design', 'Silicon validation', 'Talk to our team'],
-    special: ['Design services', 'Reusable IP', 'End-to-end engineering'],
   },
   About: {
-    featured: ['SilNext Semiconductors', 'Company profile', 'Our approach', 'Our vision'],
+    featured: ['SilNext Semiconductors', 'Company profile', 'Our approach', 'Our vision', 'Blocks'],
     quick: ['Established 2026', 'Headquartered in Hyderabad', 'VLSI, ASIC / SoC, AI', 'Contact SilNext'],
-    special: ['Our expertise', 'Our vision', 'Careers'],
   },
   Careers: {
-    featured: ['Build what comes next', 'Engineering', 'Design', 'Operations'],
+    featured: ['Build what comes next', 'Engineering', 'Operations'],
     quick: ['Open positions', 'Life at Silnext', 'Our teams', 'Meet us'],
-    special: ['Students', 'Experienced hires', 'Get in touch'],
   },
 };
+
+const visionHighlights = [
+  {
+    title: 'A globally competitive semiconductor organization',
+    description: 'SilNext aims to build deep intellectual capability, scalable infrastructure, and strong partnerships across the semiconductor ecosystem.',
+  },
+  {
+    title: 'Engineering across the silicon lifecycle',
+    description: 'The company brings together design, verification, physical implementation, validation, and automation to support complex silicon programs.',
+  },
+  {
+    title: 'High-performance, power-efficient silicon',
+    description: 'SilNext focuses on scalable and reliable solutions that meet demanding performance, power, area, and time-to-market requirements.',
+  },
+];
 
 function ContactPage() {
   const [submissionMessage, setSubmissionMessage] = useState('');
@@ -137,6 +177,12 @@ function ContactPage() {
               <option value="" disabled>Select an area</option>
               <option>ASIC / SoC design</option>
               <option>Physical design</option>
+              <option>Physical design &amp; Signoff</option>
+              <option>Analog Design</option>
+              <option>Analog layout</option>
+              <option>Design verification</option>
+              <option>Analog &amp; mixed signal design</option>
+              <option>HR &amp; Operations</option>
               <option>Verification</option>
               <option>Semiconductor IP</option>
               <option>AI-focused silicon</option>
@@ -160,8 +206,11 @@ function ContactPage() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<keyof typeof navMenus | null>(null);
+  const [activeSolutionService, setActiveSolutionService] = useState<string | null>(null);
+  const [selectedSolutionService, setSelectedSolutionService] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState('home');
   const capabilitiesScrollerRef = useRef<HTMLDivElement | null>(null);
+  const hideSolutionPanelTimeout = useRef<number | null>(null);
 
   const scrollCapabilities = (direction: number) => {
     if (!capabilitiesScrollerRef.current) return;
@@ -185,17 +234,48 @@ function App() {
   }, []);
 
   const closeMenus = () => {
+    if (hideSolutionPanelTimeout.current) {
+      window.clearTimeout(hideSolutionPanelTimeout.current);
+      hideSolutionPanelTimeout.current = null;
+    }
     setActiveMenu(null);
+    setActiveSolutionService(null);
     setMenuOpen(false);
+  };
+
+  const handleSolutionSelect = (item: string) => {
+    setSelectedSolutionService(item);
+    setActiveSolutionService(item);
+  };
+
+  const scheduleSolutionHide = () => {
+    if (hideSolutionPanelTimeout.current) {
+      window.clearTimeout(hideSolutionPanelTimeout.current);
+    }
+    hideSolutionPanelTimeout.current = window.setTimeout(() => {
+      setActiveSolutionService(null);
+    }, 160);
   };
 
   return (
     <main className="site-shell">
       <header
         className={`site-header${activeMenu ? ' has-mega-menu' : ''}`}
-        onMouseLeave={() => setActiveMenu(null)}
+        onMouseLeave={() => {
+          if (hideSolutionPanelTimeout.current) {
+            window.clearTimeout(hideSolutionPanelTimeout.current);
+          }
+          setActiveMenu(null);
+          setActiveSolutionService(null);
+        }}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setActiveMenu(null);
+          if (event.key === 'Escape') {
+            if (hideSolutionPanelTimeout.current) {
+              window.clearTimeout(hideSolutionPanelTimeout.current);
+            }
+            setActiveMenu(null);
+            setActiveSolutionService(null);
+          }
         }}
       >
         <a className="brand" href="#top" aria-label="Silnext home">
@@ -211,19 +291,21 @@ function App() {
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          {(Object.keys(navMenus) as Array<keyof typeof navMenus>).map((label) => (
-            <a
-              key={label}
-              href={label === 'Technology' ? '#architecture' : label === 'About' ? '#about' : '#capabilities'}
-              aria-haspopup="true"
-              aria-expanded={activeMenu === label}
-              onMouseEnter={() => setActiveMenu(label)}
-              onFocus={() => setActiveMenu(label)}
-              onClick={closeMenus}
-            >
-              {label}
-            </a>
-          ))}
+          {(Object.keys(navMenus) as Array<keyof typeof navMenus>)
+            .filter((label) => label !== 'Technology')
+            .map((label) => (
+              <a
+                key={label}
+                href={label === 'About' ? '#about' : '#capabilities'}
+                aria-haspopup="true"
+                aria-expanded={activeMenu === label}
+                onMouseEnter={() => setActiveMenu(label)}
+                onFocus={() => setActiveMenu(label)}
+                onClick={closeMenus}
+              >
+                {label}
+              </a>
+            ))}
           <a className="mobile-contact" href="#contact" onClick={closeMenus}>Contact</a>
         </nav>
         <a className="contact-link" href="#contact" onClick={closeMenus}>
@@ -233,24 +315,76 @@ function App() {
           <div className="mega-menu" role="region" aria-label={`${activeMenu} menu`}>
             <div className="mega-featured">
               <span className="mega-eyebrow">{activeMenu}</span>
-              {navMenus[activeMenu].featured.map((item, index) => (
-                <a className={index === 0 ? 'mega-title' : 'mega-feature-link'} href={activeMenu === 'About' ? '#about' : index === 0 ? '#capabilities' : '#architecture'} key={item} onClick={closeMenus}>
-                  {item}
-                </a>
-              ))}
+              {navMenus[activeMenu].featured.map((item, index) => {
+                const isServiceItem = activeMenu === 'Solutions' && item === 'Semiconductor design services';
+                const target = activeMenu === 'About'
+                  ? item === 'Our approach'
+                    ? '#engineering-focus'
+                    : item === 'Our vision'
+                      ? '#capabilities'
+                      : item === 'Blocks' ? '#company-vision' : '#about'
+                  : index === 0 ? '#capabilities' : '#architecture';
+                return (
+                  <a
+                    className={index === 0 ? 'mega-title' : 'mega-feature-link'}
+                    href={target}
+                    key={item}
+                    onClick={closeMenus}
+                    onMouseEnter={() => {
+                      if (isServiceItem) {
+                        if (hideSolutionPanelTimeout.current) {
+                          window.clearTimeout(hideSolutionPanelTimeout.current);
+                        }
+                        setActiveSolutionService(item);
+                      }
+                    }}
+                    onMouseLeave={() => isServiceItem && scheduleSolutionHide()}
+                    onFocus={() => isServiceItem && setActiveSolutionService(item)}
+                    onBlur={() => isServiceItem && scheduleSolutionHide()}
+                  >
+                    {item}
+                  </a>
+                );
+              })}
             </div>
-            <div className="mega-column">
-              <span className="mega-eyebrow">Quick Links</span>
-              {navMenus[activeMenu].quick.map((item) => (
-                <a href={item.toLowerCase().includes('talk') || item.toLowerCase().includes('contact') ? '#contact' : activeMenu === 'About' ? '#about' : '#architecture'} key={item} onClick={closeMenus}>{item}</a>
-              ))}
-            </div>
-            <div className="mega-column">
-              <span className="mega-eyebrow">Explore Silnext</span>
-              {navMenus[activeMenu].special.map((item) => (
-                <a href={item === 'Careers' ? '#careers' : activeMenu === 'About' ? '#about' : '#about'} key={item} onClick={closeMenus}>{item}</a>
-              ))}
-            </div>
+            {activeMenu === 'Solutions' && activeSolutionService === 'Semiconductor design services' && (
+              <div
+                className="mega-solutions-panel"
+                onMouseEnter={() => {
+                  if (hideSolutionPanelTimeout.current) {
+                    window.clearTimeout(hideSolutionPanelTimeout.current);
+                    hideSolutionPanelTimeout.current = null;
+                  }
+                }}
+                onMouseLeave={() => scheduleSolutionHide()}
+              >
+                <span className="mega-eyebrow">Semiconductor design services</span>
+                <div className="solutions-services" aria-label="Semiconductor design services">
+                  {solutionsServices.map((item) => {
+                    const isSelected = selectedSolutionService === item;
+                    return (
+                      <button
+                        type="button"
+                        key={item}
+                        className={`service-select-item${isSelected ? ' is-selected' : ''}`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSolutionSelect(item)}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            {activeMenu !== 'Solutions' && activeMenu !== 'About' && (
+              <div className="mega-column">
+                <span className="mega-eyebrow">Quick Links</span>
+                {navMenus[activeMenu].quick.map((item) => (
+                  <a href={item.toLowerCase().includes('talk') || item.toLowerCase().includes('contact') ? '#contact' : '#architecture'} key={item} onClick={closeMenus}>{item}</a>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </header>
@@ -301,7 +435,112 @@ function App() {
           <div className="engineering-capabilities" ref={capabilitiesScrollerRef}>
             {capabilities.map(({ title, description }, index) => (
               <article className="engineering-capability" key={title}>
-                <span className="engineering-index">{String(index + 1).padStart(2, '0')}</span>
+                {index === 0 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/semiconductor-ip-design.png"
+                    alt="Semiconductor IP design and development"
+                  />
+                )}
+                {index === 1 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/rtl-design.png"
+                    alt="RTL design code, block diagram, and simulation waveform"
+                  />
+                )}
+                {index === 2 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/design-verification.png"
+                    alt="Design verification code, processor architecture, and simulation waveforms"
+                  />
+                )}
+                {index === 3 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/logic-synthesis.png"
+                    alt="Logic synthesis transforming RTL into a gate-level chip layout"
+                  />
+                )}
+                {index === 4 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/lec-low-power.png"
+                    alt="Logical equivalence checking and low-power semiconductor design"
+                  />
+                )}
+                {index === 5 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/dft.png"
+                    alt="Semiconductor chip under automated test probes"
+                  />
+                )}
+                {index === 6 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/physical-design.png"
+                    alt="Physical design chip layout and implementation routing"
+                  />
+                )}
+                {index === 7 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/sta.png"
+                    alt="Static timing waveforms and semiconductor chip layout"
+                  />
+                )}
+                {index === 8 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/timing-eco-signoff-emir.png"
+                    alt="Electromigration and IR-drop analysis on a semiconductor chip"
+                  />
+                )}
+                {index === 9 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/physical-verification.png"
+                    alt="Semiconductor layout undergoing physical verification"
+                  />
+                )}
+                {index === 10 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/post-silicon-validation.png"
+                    alt="Post-silicon validation testing a fabricated semiconductor device"
+                  />
+                )}
+                {index === 11 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/analog-circuit-design.png"
+                    alt="Analog circuit design schematic and semiconductor chip"
+                  />
+                )}
+                {index === 12 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/analog-layout-design.png"
+                    alt="Custom analog circuit layout and semiconductor wafer"
+                  />
+                )}
+                {index === 13 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/analog-mixed-signal.png"
+                    alt="Analog and mixed-signal circuit simulation and chip"
+                  />
+                )}
+                {index === 14 && (
+                  <img
+                    className="engineering-capability-image"
+                    src="/images/design-automation.png"
+                    alt="Automated semiconductor design flow around a processor"
+                  />
+                )}
+                {index > 14 && <span className="engineering-index">{String(index + 1).padStart(2, '0')}</span>}
                 <h3>{title}</h3>
                 <p>{description}</p>
               </article>
@@ -357,28 +596,69 @@ function App() {
           <p className="about-caption">Technology for Tomorrow</p>
         </div>
       </section>
+
+      <section className="engineering-focus" id="engineering-focus" aria-labelledby="engineering-focus-title">
+        <div className="engineering-focus-heading">
+          <p className="about-kicker">Why SilNext Design?</p>
+          <h2 id="engineering-focus-title">Engineering Excellence Across the Semiconductor Lifecycle</h2>
+        </div>
+        <div className="engineering-focus-content">
+          <p>At Silnext Design, our mission is to support semiconductor innovation through precision engineering, efficient design methodologies, and a commitment to quality.</p>
+          <p>Our multidisciplinary service portfolio connects front-end design, digital implementation, analog engineering, verification, validation, and automation to support the evolving requirements of the semiconductor industry.</p>
+          <h3>Our Engineering Focus</h3>
+          <div className="engineering-focus-list">
+            <article>
+              <h4>Comprehensive Design Capabilities</h4>
+              <p>Supporting semiconductor development from RTL and custom circuit design through physical implementation, verification, and silicon validation.</p>
+            </article>
+            <article>
+              <h4>Power, Performance &amp; Area Optimisation</h4>
+              <p>Applying engineering methodologies focused on improving efficiency, performance, and silicon utilisation.</p>
+            </article>
+            <article>
+              <h4>Design Quality &amp; Reliability</h4>
+              <p>Emphasising rigorous verification, analysis, and design closure throughout the semiconductor development lifecycle.</p>
+            </article>
+            <article>
+              <h4>Scalable Engineering Solutions</h4>
+              <p>Supporting diverse semiconductor development requirements through flexible engineering workflows and reusable design methodologies.</p>
+            </article>
+            <article>
+              <h4>Automation-Driven Efficiency</h4>
+              <p>Improving engineering productivity through automated workflows, data analysis, and optimised EDA methodologies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="vision-section" id="company-vision" aria-labelledby="company-vision-title">
+        <div className="vision-section-heading">
+          <p className="about-kicker">Blocks</p>
+          <h2 id="company-vision-title">Building silicon capability for what comes next</h2>
+          <p>Our long-term direction is shaped by strong engineering, purposeful innovation, and a commitment to reliable silicon.</p>
+        </div>
+        <div className="vision-card-grid">
+          {visionHighlights.map(({ title, description }) => (
+            <article className="vision-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       </>}
 
       <footer className="site-footer" id="site-footer">
-        <div className="footer-main">
+        <div className="footer-content">
           <a className="brand footer-brand" href="#top" aria-label="Silnext home">
             <img className="brand-logo footer-brand-logo" src="/images/silnext logo.png" alt="SilNext" />
           </a>
-          <span className="footer-divider" />
-          <span className="footer-tagline">Technology for Tomorrow</span>
-          <nav className="footer-nav" aria-label="Footer navigation">
-            <a href="#capabilities">Solutions</a>
-            <a href="#capabilities">IP Design &amp; Development</a>
-            <a href="#architecture">Technology</a>
-            <a href="#about">About</a>
-            <a href="#careers" id="careers">Careers</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 Silnext. All rights reserved.</span>
-          <span>Imagery via Unsplash</span>
-          <span className="footer-motto"><i />Engineering a smarter tomorrow.</span>
+          <span className="footer-divider" aria-hidden="true" />
+          <div className="footer-copy">
+            <h2 className="footer-heading">From Concept to Silicon. Engineered for Excellence.</h2>
+            <p className="footer-services">Digital Design | Analog Design | Semiconductor IP | Physical Verification | Silicon Validation | EDA Automation</p>
+            <p className="footer-tagline">Enabling the Next Generation of Semiconductor Innovation.</p>
+          </div>
         </div>
       </footer>
     </main>
