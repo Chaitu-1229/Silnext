@@ -129,22 +129,43 @@ const visionHighlights = [
 
 function ContactPage() {
   const [submissionMessage, setSubmissionMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const subject = `SilNext enquiry: ${formData.get('interest')}`;
-    const message = [
-      `Name: ${formData.get('name')}`,
-      `Company: ${formData.get('company')}`,
-      `Work email: ${formData.get('email')}`,
-      `Area of interest: ${formData.get('interest')}`,
-      '',
-      String(formData.get('message')),
-    ].join('\n');
+    const form = event.currentTarget;
+    const apiUrl = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:4000' : '');
+    setIsSubmitting(true);
+    setSubmissionMessage('');
 
-    window.location.href = `mailto:hello@silnext.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-    setSubmissionMessage('Your email app should open with a draft addressed to our team.');
+    try {
+      const response = await fetch(`${apiUrl}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          company: formData.get('company'),
+          interest: formData.get('interest'),
+          message: formData.get('message'),
+        }),
+      });
+
+      if (!response.ok) {
+        const result: { error?: string } = await response.json();
+        throw new Error(result.error || 'We could not send your message. Please try again.');
+      }
+
+      setSubmissionMessage('Thanks—your message has been sent.');
+      form.reset();
+    } catch (error) {
+      setSubmissionMessage(
+        error instanceof Error ? error.message : 'We could not send your message. Please try again.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -195,8 +216,12 @@ function ContactPage() {
           <textarea name="message" rows={5} required />
         </label>
         <div className="form-submit-row">
-          <button className="button button-primary" type="submit">Prepare message <Send size={15} /></button>
-          <p className="form-note" role="status">{submissionMessage || 'Submitting opens an email draft so you can review it before sending.'}</p>
+          <button className="button button-primary" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending…' : 'Send message'} <Send size={15} />
+          </button>
+          <p className="form-note" role="status">
+            {submissionMessage || 'Your message will be sent directly to our team.'}
+          </p>
         </div>
       </form>
     </section>
@@ -230,6 +255,7 @@ function App() {
     }
 
     window.addEventListener('hashchange', syncHashPage);
+    syncHashPage();
     return () => window.removeEventListener('hashchange', syncHashPage);
   }, []);
 
