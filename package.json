@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Silnext web platform",
+  "type": "module",
   "workspaces": ["frontend", "backend", "shared"],
   "scripts": {
     "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend\"",
