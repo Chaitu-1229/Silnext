@@ -304,7 +304,7 @@ function App() {
           }
         }}
       >
-        <a className="brand" href="#top" aria-label="Silnext home">
+        <a className="brand" href="/" aria-label="Silnext home">
           <img className="brand-logo" src="/images/silnext logo.png" alt="SilNext" />
         </a>
         <button
@@ -676,7 +676,7 @@ function App() {
 
       <footer className="site-footer" id="site-footer">
         <div className="footer-content">
-          <a className="brand footer-brand" href="#top" aria-label="Silnext home">
+          <a className="brand footer-brand" href="/" aria-label="Silnext home">
             <img className="brand-logo footer-brand-logo" src="/images/silnext logo.png" alt="SilNext" />
           </a>
           <span className="footer-divider" aria-hidden="true" />
