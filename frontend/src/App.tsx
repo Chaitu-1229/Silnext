@@ -234,6 +234,9 @@ function App() {
   const [activeSolutionService, setActiveSolutionService] = useState<string | null>(null);
   const [selectedSolutionService, setSelectedSolutionService] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState('home');
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const capabilitiesScrollerRef = useRef<HTMLDivElement | null>(null);
   const hideSolutionPanelTimeout = useRef<number | null>(null);
 
@@ -257,6 +260,14 @@ function App() {
     window.addEventListener('hashchange', syncHashPage);
     syncHashPage();
     return () => window.removeEventListener('hashchange', syncHashPage);
+  }, []);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotionPreference = () => setPrefersReducedMotion(motionPreference.matches);
+
+    motionPreference.addEventListener('change', updateMotionPreference);
+    return () => motionPreference.removeEventListener('change', updateMotionPreference);
   }, []);
 
   const closeMenus = () => {
@@ -417,11 +428,18 @@ function App() {
 
       {currentPage === 'contact' ? <ContactPage /> : <>
       <section className="hero" id="top">
-        <img
+        <video
           className="hero-image"
-          src="/images/silnext_hero_background_hd1.png"
-          alt="Silnext processor on a circuit board"
-        />
+          autoPlay={!prefersReducedMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/silnext_hero_background_hd1.png"
+          aria-hidden="true"
+        >
+          <source src="/videos/silnext-hero.mp4" type="video/mp4" />
+        </video>
         <div className="hero-wash" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow"><span />Silicon for tomorrow and beyond</p>
@@ -439,7 +457,6 @@ function App() {
             <span>A more connected world</span>
           </div>
         </div>
-        <p className="hero-side-note">Smaller<br />Faster<br />Greener<br />Brighter<br />Together</p>
       </section>
 
       <section className="engineering-section" id="capabilities" aria-labelledby="capabilities-title">
@@ -676,15 +693,32 @@ function App() {
 
       <footer className="site-footer" id="site-footer">
         <div className="footer-content">
-          <a className="brand footer-brand" href="/" aria-label="Silnext home">
-            <img className="brand-logo footer-brand-logo" src="/images/silnext logo.png" alt="SilNext" />
-          </a>
-          <span className="footer-divider" aria-hidden="true" />
-          <div className="footer-copy">
-            <h2 className="footer-heading">From Concept to Silicon. Engineered for Excellence.</h2>
-            <p className="footer-services">Digital Design | Analog Design | Semiconductor IP | Physical Verification | Silicon Validation | EDA Automation</p>
-            <p className="footer-tagline">Enabling the Next Generation of Semiconductor Innovation.</p>
+          <div className="footer-contact">
+            <a className="footer-wordmark" href="#top" aria-label="SilNext home">
+              SilNext<span>.</span>
+            </a>
+            <p className="footer-tagline">From concept to silicon. Engineered for excellence.</p>
+            <a className="footer-email" href="mailto:hello@silnext.com">hello@silnext.com</a>
           </div>
+          <nav className="footer-column" aria-label="Useful links">
+            <h2 className="footer-heading">Useful Links</h2>
+            <a href="#top">Home</a>
+            <a href="#about">About us</a>
+            <a href="#capabilities">Services</a>
+            <a href="#architecture">Technology</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <nav className="footer-column" aria-label="Our services">
+            <h2 className="footer-heading">Our Services</h2>
+            <a href="#capabilities">Semiconductor IP Design</a>
+            <a href="#capabilities">RTL Design &amp; Verification</a>
+            <a href="#capabilities">Physical Design</a>
+            <a href="#capabilities">Analog &amp; Mixed-Signal</a>
+            <a href="#capabilities">Silicon Validation</a>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} <strong>SilNext<span className="footer-red-period">.</span></strong> All Rights Reserved.</p>
         </div>
       </footer>
     </main>
