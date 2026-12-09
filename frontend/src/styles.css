@@ -178,7 +178,7 @@ button { color: inherit; }
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: engineering-capability-scroll 54s linear infinite;
+  animation: engineering-capability-scroll 56s linear infinite;
 }
 .engineering-scroller-wrap:hover .engineering-capability-track { animation-play-state: paused; }
 .engineering-capability-set {
