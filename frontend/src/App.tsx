@@ -71,6 +71,48 @@ const capabilities = [
   },
 ];
 
+const capabilityImages = [
+  { src: '/images/semiconductor-ip-design.png', alt: 'Semiconductor IP design and development' },
+  { src: '/images/rtl-design.png', alt: 'RTL design code, block diagram, and simulation waveform' },
+  { src: '/images/design-verification.png', alt: 'Design verification code, processor architecture, and simulation waveforms' },
+  { src: '/images/logic-synthesis.png', alt: 'Logic synthesis transforming RTL into a gate-level chip layout' },
+  { src: '/images/lec-low-power.png', alt: 'Logical equivalence checking and low-power semiconductor design' },
+  { src: '/images/dft.png', alt: 'Semiconductor chip under automated test probes' },
+  { src: '/images/physical-design.png', alt: 'Physical design chip layout and implementation routing' },
+  { src: '/images/sta.png', alt: 'Static timing waveforms and semiconductor chip layout' },
+  { src: '/images/timing-eco-signoff-emir.png', alt: 'Electromigration and IR-drop analysis on a semiconductor chip' },
+  { src: '/images/physical-verification.png', alt: 'Semiconductor layout undergoing physical verification' },
+  { src: '/images/post-silicon-validation.png', alt: 'Post-silicon validation testing a fabricated semiconductor device' },
+  { src: '/images/analog-circuit-design.png', alt: 'Analog circuit design schematic and semiconductor chip' },
+  { src: '/images/analog-layout-design.png', alt: 'Custom analog circuit layout and semiconductor wafer' },
+  { src: '/images/analog-mixed-signal.png', alt: 'Analog and mixed-signal circuit simulation and chip' },
+  { src: '/images/design-automation.png', alt: 'Automated semiconductor design flow around a processor' },
+];
+
+function EngineeringCapabilityCard({
+  title,
+  description,
+  index,
+}: {
+  title: string;
+  description: string;
+  index: number;
+}) {
+  const image = capabilityImages[index];
+
+  return (
+    <article className="engineering-capability">
+      {image ? (
+        <img className="engineering-capability-image" src={image.src} alt={image.alt} />
+      ) : (
+        <span className="engineering-index">{String(index + 1).padStart(2, '0')}</span>
+      )}
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </article>
+  );
+}
+
 const solutionsServices = [
   'Semiconductor IP Design',
   'RTL Design',
@@ -237,13 +279,7 @@ function App() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
-  const capabilitiesScrollerRef = useRef<HTMLDivElement | null>(null);
   const hideSolutionPanelTimeout = useRef<number | null>(null);
-
-  const scrollCapabilities = (direction: number) => {
-    if (!capabilitiesScrollerRef.current) return;
-    capabilitiesScrollerRef.current.scrollBy({ left: direction * 420, behavior: 'smooth' });
-  };
 
   useEffect(() => {
     function syncHashPage() {
@@ -472,126 +508,26 @@ function App() {
           </div>
         </div>
         <div className="engineering-scroller-wrap">
-          <button type="button" className="engineering-scroll-button engineering-scroll-button-left" aria-label="Scroll capabilities left" onClick={() => scrollCapabilities(-1)}>
-            ‹
-          </button>
-          <div className="engineering-capabilities" ref={capabilitiesScrollerRef}>
-            {capabilities.map(({ title, description }, index) => (
-              <article className="engineering-capability" key={title}>
-                {index === 0 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/semiconductor-ip-design.png"
-                    alt="Semiconductor IP design and development"
-                  />
-                )}
-                {index === 1 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/rtl-design.png"
-                    alt="RTL design code, block diagram, and simulation waveform"
-                  />
-                )}
-                {index === 2 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/design-verification.png"
-                    alt="Design verification code, processor architecture, and simulation waveforms"
-                  />
-                )}
-                {index === 3 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/logic-synthesis.png"
-                    alt="Logic synthesis transforming RTL into a gate-level chip layout"
-                  />
-                )}
-                {index === 4 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/lec-low-power.png"
-                    alt="Logical equivalence checking and low-power semiconductor design"
-                  />
-                )}
-                {index === 5 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/dft.png"
-                    alt="Semiconductor chip under automated test probes"
-                  />
-                )}
-                {index === 6 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/physical-design.png"
-                    alt="Physical design chip layout and implementation routing"
-                  />
-                )}
-                {index === 7 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/sta.png"
-                    alt="Static timing waveforms and semiconductor chip layout"
-                  />
-                )}
-                {index === 8 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/timing-eco-signoff-emir.png"
-                    alt="Electromigration and IR-drop analysis on a semiconductor chip"
-                  />
-                )}
-                {index === 9 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/physical-verification.png"
-                    alt="Semiconductor layout undergoing physical verification"
-                  />
-                )}
-                {index === 10 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/post-silicon-validation.png"
-                    alt="Post-silicon validation testing a fabricated semiconductor device"
-                  />
-                )}
-                {index === 11 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/analog-circuit-design.png"
-                    alt="Analog circuit design schematic and semiconductor chip"
-                  />
-                )}
-                {index === 12 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/analog-layout-design.png"
-                    alt="Custom analog circuit layout and semiconductor wafer"
-                  />
-                )}
-                {index === 13 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/analog-mixed-signal.png"
-                    alt="Analog and mixed-signal circuit simulation and chip"
-                  />
-                )}
-                {index === 14 && (
-                  <img
-                    className="engineering-capability-image"
-                    src="/images/design-automation.png"
-                    alt="Automated semiconductor design flow around a processor"
-                  />
-                )}
-                {index > 14 && <span className="engineering-index">{String(index + 1).padStart(2, '0')}</span>}
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+          <div className="engineering-capabilities">
+            <div className="engineering-capability-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className="engineering-capability-set"
+                  key={String(isDuplicate)}
+                  aria-hidden={isDuplicate}
+                >
+                  {capabilities.map(({ title, description }, index) => (
+                    <EngineeringCapabilityCard
+                      key={title}
+                      title={title}
+                      description={description}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-          <button type="button" className="engineering-scroll-button engineering-scroll-button-right" aria-label="Scroll capabilities right" onClick={() => scrollCapabilities(1)}>
-            ›
-          </button>
         </div>
       </section>
 
