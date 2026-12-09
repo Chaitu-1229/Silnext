@@ -98,10 +98,16 @@ function EngineeringCapabilityCard({
   description: string;
   index: number;
 }) {
+  const [isTouchActive, setIsTouchActive] = useState(false);
   const image = capabilityImages[index];
 
   return (
-    <article className="engineering-capability">
+    <article
+      className={`engineering-capability${isTouchActive ? ' is-touch-active' : ''}`}
+      onTouchStart={() => setIsTouchActive(true)}
+      onTouchEnd={() => setIsTouchActive(false)}
+      onTouchCancel={() => setIsTouchActive(false)}
+    >
       {image ? (
         <img className="engineering-capability-image" src={image.src} alt={image.alt} />
       ) : (
@@ -276,6 +282,7 @@ function App() {
   const [activeSolutionService, setActiveSolutionService] = useState<string | null>(null);
   const [selectedSolutionService, setSelectedSolutionService] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState('home');
+  const [isCapabilitiesTouching, setIsCapabilitiesTouching] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -507,7 +514,12 @@ function App() {
             <p>Our advantage comes from combining deep semiconductor expertise, execution discipline, design automation, and end-to-end accountability. We engage where engineering complexity is highest, bring clarity to critical design decisions, and drive programs from specification to production with measurable outcomes.</p>
           </div>
         </div>
-        <div className="engineering-scroller-wrap">
+        <div
+          className={`engineering-scroller-wrap${isCapabilitiesTouching ? ' is-touching' : ''}`}
+          onTouchStart={() => setIsCapabilitiesTouching(true)}
+          onTouchEnd={() => setIsCapabilitiesTouching(false)}
+          onTouchCancel={() => setIsCapabilitiesTouching(false)}
+        >
           <div className="engineering-capabilities">
             <div className="engineering-capability-track">
               {[false, true].map((isDuplicate) => (

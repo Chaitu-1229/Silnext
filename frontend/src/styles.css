@@ -191,6 +191,8 @@ button { color: inherit; }
   .engineering-capability:hover { z-index: 1; transform: translateY(-8px) scale(1.025); }
   .engineering-capability:hover .engineering-capability-image { transform: scale(1.045); }
 }
+.engineering-scroller-wrap:active .engineering-capability-track,
+.engineering-scroller-wrap.is-touching .engineering-capability-track { animation-play-state: paused; }
 @keyframes engineering-capability-scroll {
   to { transform: translateX(-50%); }
 }
@@ -208,6 +210,11 @@ button { color: inherit; }
   z-index: 1;
   transform: translateY(-8px) scale(1.025);
 }
+.engineering-capability:active,
+.engineering-capability.is-touch-active {
+  z-index: 1;
+  transform: translateY(-8px) scale(1.025);
+}
 .engineering-index { color: var(--red); font-size: 10px; letter-spacing: 1px; }
 .engineering-capability-image {
   display: block;
@@ -219,6 +226,8 @@ button { color: inherit; }
   transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
 .engineering-capability:focus-within .engineering-capability-image { transform: scale(1.045); }
+.engineering-capability:active .engineering-capability-image,
+.engineering-capability.is-touch-active .engineering-capability-image { transform: scale(1.045); }
 .engineering-capability h3 { margin: 12px 0 8px; font-size: 17px; line-height: 1.25; font-weight: 620; }
 .engineering-capability p { margin: 0; color: #66666b; font-size: 12px; line-height: 1.65; text-align: justify; text-align-last: left; }
 .architecture { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 226px; padding: 35px var(--gutter); color: #fff; background: #111; }
