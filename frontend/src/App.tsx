@@ -174,7 +174,7 @@ function ContactPage() {
         <p className="about-kicker">Contact SilNext</p>
         <h1 id="contact-title">Let’s build what comes next<span className="red-period">.</span></h1>
         <p>Tell us a little about your project. Our team will be in touch to discuss the right next step.</p>
-        <a className="contact-email" href="mailto:hello@silnext.com">hello@silnext.com</a>
+        <a className="contact-email" href="mailto:hello@silnextdesign.com">hello@silnextdesign.com</a>
       </div>
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="form-row">
@@ -438,7 +438,7 @@ function App() {
           poster="/images/silnext_hero_background_hd1.png"
           aria-hidden="true"
         >
-          <source src="/videos/silnext-hero.mp4" type="video/mp4" />
+          <source src="/videos/silnext-chip-final.mp4" type="video/mp4" />
         </video>
         <div className="hero-wash" aria-hidden="true" />
         <div className="hero-content">
@@ -695,10 +695,10 @@ function App() {
         <div className="footer-content">
           <div className="footer-contact">
             <a className="footer-wordmark" href="#top" aria-label="SilNext home">
-              SilNext<span>.</span>
+              <img src="/images/silnext-logo-footer.png" alt="SilNext" />
             </a>
             <p className="footer-tagline">From concept to silicon. Engineered for excellence.</p>
-            <a className="footer-email" href="mailto:hello@silnext.com">hello@silnext.com</a>
+            <a className="footer-email" href="mailto:hello@silnextdesign.com">hello@silnextdesign.com</a>
           </div>
           <nav className="footer-column" aria-label="Useful links">
             <h2 className="footer-heading">Useful Links</h2>
@@ -716,9 +716,19 @@ function App() {
             <a href="#capabilities">Analog &amp; Mixed-Signal</a>
             <a href="#capabilities">Silicon Validation</a>
           </nav>
+          <div className="footer-location">
+            <h2 className="footer-heading">Our Locations</h2>
+            <address className="footer-address">
+              Level 6, N-Heights, Plot No 38, HITEC CITY, Phase 2, Gachibowli, Hyderabad, Telangana 500081
+            </address>
+          </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} <strong>SilNext<span className="footer-red-period">.</span></strong> All Rights Reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Copyright{' '}
+            <img className="footer-copyright-logo" src="/images/silnext-logo-footer.png" alt="SilNext" />
+            {' '}All Rights Reserved.
+          </p>
         </div>
       </footer>
     </main>
